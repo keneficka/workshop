@@ -1,4 +1,4 @@
-:global(.mdcard) {
+.mdcard {
     background-color: var(--bg-card);
     padding: var(--base-size);
     border-radius: 5px;

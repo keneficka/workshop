@@ -1,5 +1,5 @@
 import Markdown from "react-markdown";
-import _styles from "./MDCard.module.css"
+import styles from "./MDCard.module.css"
 
 interface TextProps {
     MDContent: string;
@@ -7,7 +7,7 @@ interface TextProps {
 
 export default function MDCard({ MDContent }: TextProps) {
     return (
-        <div className="mdcard">
+        <div className={`${styles.mdcard} mdcard`}>
             <Markdown>{MDContent}</Markdown>
         </div>
     )
