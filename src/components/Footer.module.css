@@ -1,0 +1,24 @@
+/* <div className={styles.footerWrapper}>
+            <div className={styles.footerInner}>
+                <div className={styles.footerLeft}>
+                    © 2026 Andrew Kenefick · The Village Dev
+                </div>
+                <div className={styles.footerRight}>
+                    <a href="mailto:andy@thevillage.dev">Email</a> · <a href="https://github.com/keneficka" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/andrew-kenefick-847575207" target="_blank">LinkedIn</a> · <a href="#top">Back to Top ↑</a>
+                </div>
+            </div>
+        </div> */
+
+.footerWrapper {
+    width: 100%;
+    border-top: solid 2px var(--color-border);
+    padding: var(--large)
+}
+
+.footerInner {
+    width: 960px;
+    max-width: 95%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}

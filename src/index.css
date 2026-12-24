@@ -1,0 +1,127 @@
+/* #region +++ Fonts +++ */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+body {
+    font-family: "Source Sans 3", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Cinzel", serif;
+}
+/* #endregion +++ Fonts +++ */
+
+/* #region +++ RESET +++ */
+html {
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body, h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Standard document-style lists */
+ul, ol {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem; /* Indents the entire list block, pushing bullets outside */
+    list-style-position: outside; /* Keeps bullets hanging in the left margin */
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+/* Individual items */
+li {
+    margin-bottom: 0.35rem; /* A slight breath of space between items */
+    line-height: 1.5;
+}
+
+/* Nested lists look best with a slightly adjusted indent */
+ul ul, ol ul, ul ol, ol ol {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+}
+/* #endregion +++ RESET +++ */
+
+/* #region +++ ROOT VARIABLES +++ */
+:root {
+    /* Surface Layers */
+    --bg-page: #141416;
+    --bg-card: #1c1c20;
+    --bg-panel-nested: #25252b;
+
+    /* Typography */
+    --color-text: #e4e4e7;
+    --color-text-muted: #a1a1aa;
+    --color-on-accent: #141416;
+
+    /* Brand & Accents */
+    --color-accent: #f59e0b;        /* Warm forge amber */
+    --color-accent-hover: #fbbf24;
+    --color-link: #38bdf8;
+    --color-link-hover: #7dd3fc;
+
+    /* Borders & Dividers */
+    --color-border: #27272a;
+
+    /* Status Colors */
+    --color-danger: #ef4444;
+    --color-success: #10b981;
+
+    --micro: 0.25rem; /* 4px */
+    --small: 0.50rem; /* 8px */
+    --medium: 0.75rem; /* 12px */
+    --base-size: 1.00rem; /* 16px */
+    --large: 1.50rem; /* 24px */
+    --x-large: 2.00rem; /* 32px */
+    --xx-large: 3.00rem; /* 48px */
+    --giant: 4.00rem; /* 64px */
+}
+/* #endregion +++ ROOT VARIABLES +++ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--color-text);
+}
+
+h1, h2 {
+    color: var(--color-accent)
+}
+
+h3 {
+  color: #cbd5e1;
+}
+
+a {
+    color: var(--color-link);
+}
+
+a:hover {
+    color: var(--color-link-hover)
+}
+
+.lockScroll {
+  overflow: hidden;
+  height: 100%;
+  scrollbar-gutter: stable;
+}

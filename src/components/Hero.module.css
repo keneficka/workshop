@@ -1,0 +1,16 @@
+.hero {
+    background-color: var(--bg-panel-nested);
+    padding: var(--large);
+    border-top: solid 5px var(--color-accent);
+    border-bottom: solid 5px var(--color-accent);
+}
+
+.title {
+    font-size: var(--giant);
+}
+
+.subTitle {
+    font-size: var(--base-size);
+    max-width: 50%;
+    color: var(--color-text-muted)
+}

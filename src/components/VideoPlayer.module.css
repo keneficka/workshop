@@ -1,0 +1,10 @@
+.videoplayer {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.videowrapper {
+    border: 2px solid var(--color-border);
+    border-radius: 5px;
+}

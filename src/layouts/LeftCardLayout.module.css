@@ -1,0 +1,14 @@
+.leftCard {
+    display: flex;
+    height: 217px;
+    gap: var(--base-size);
+}
+
+.leftCard :global(.mdcard) {
+    background-color: var(--bg-panel-nested);
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-card) var(--bg-panel-nested);
+    flex: 3 3 0;
+    min-width: 0;
+}

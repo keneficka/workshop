@@ -1,0 +1,24 @@
+.buttonRow {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--base-size);
+}
+
+.button {
+    background-color: var(--bg-page);
+    color: var(--color-accent);
+    border:none;
+    border-bottom: solid 1px var(--color-accent);
+    border-radius: 5px;
+    width: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--small);
+    cursor: pointer;
+}
+
+.button:hover {
+    color: var(--color-accent-hover);
+    border-bottom: solid 1px var(--color-accent-hover);
+}

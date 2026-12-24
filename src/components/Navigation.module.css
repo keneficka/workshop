@@ -1,0 +1,61 @@
+.navContainer {
+    position: fixed;
+    top: var(--x-large);
+    right: calc(((100vw - 960px)/2) - 95px);
+    perspective: 800px;
+}
+
+.gear {
+    cursor: pointer;
+    height: 36px;
+    width: 36px;
+    transition: rotate 1s;
+}
+
+.gear:hover {
+    rotate: 90deg;
+}
+
+.menu {
+    background-color: var(--bg-card);
+    border: solid 3px var(--color-accent);
+    border-radius: 5px;
+    transform: rotateY(90deg);
+    transition: transform 1s,
+    visibility 0s linear 1s;
+    margin-left: -82px;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gear:hover ~ .menu, .menu:hover {
+    transform: rotateY(0);
+    visibility: visible;
+    transition: transform 1s,
+    visibility 0s linear 0s;
+    pointer-events: auto;
+}
+
+.gear:has( ~ .menu:hover) {
+    rotate: 90deg;
+}
+
+.menu div, .menu .link {
+    display: block;
+    text-decoration: none;
+    color: var(--color-text);
+    width: 200px;
+    padding: var(--medium) var(--large);
+    border: solid 1px var(--color-border);
+}
+
+.menu div:hover, .menu .link:hover {
+    cursor: pointer;
+    background-color: var(--bg-panel-nested);
+}
+
+.menu h3 {
+    padding: var(--medium) var(--medium);
+    border: solid 1px var(--color-border);
+    color: var(--color-accent);
+}
