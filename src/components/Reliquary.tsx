@@ -28,8 +28,8 @@ export function Reliquary({ relic, children }: reliquaryProps) {
     const [showGallery, setShow] = useState<boolean>(false);
     function setShowGallery(show: boolean) {
         setShow(show);
-        document.querySelector('html')?.classList.toggle('lockScroll')
-        document.querySelector('body')?.classList.toggle('lockScroll')
+        // document.querySelector('html')?.classList.toggle('lockScroll')
+        // document.querySelector('body')?.classList.toggle('lockScroll')
     }
 
     return (
@@ -60,6 +60,7 @@ function ReliquaryImage({ index }: imageProps) {
 
     return (
         <div className={`${styles.mainImage} ${relic.gallery ? styles.openGallery : ''}`} onClick={openGallery}>
+            {relic.gallery && <h3 className={styles.galleryLabel}>Open<br/>Gallery</h3>}
             <img src={image} alt=""/>
         </div>
     )

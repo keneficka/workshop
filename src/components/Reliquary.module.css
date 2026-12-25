@@ -114,10 +114,22 @@
 .codeInner {
     overflow: hidden;
     min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-card) var(--bg-panel-nested);
 }
 
 .openGallery {
     cursor: zoom-in;
+    position: relative;
+}
+
+.galleryLabel {
+    position: absolute;
+    rotate: -45deg;
+    text-align: center;
+    top: -6px;
+    left: -23px;
+    color: var(--color-accent)
 }
 
 .galleryWrapper {
@@ -130,7 +142,8 @@
     top: 0;
     left: 0;
     z-index: 10;
-    background-color: rgba(0, 0, 0, .6);
+    background-color: rgba(20, 20, 22, 0.85);
+    backdrop-filter: blur(4px);
     cursor: zoom-out;
 }
 

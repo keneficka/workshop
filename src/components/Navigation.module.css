@@ -1,7 +1,7 @@
 .navContainer {
     position: fixed;
     top: var(--x-large);
-    right: calc(((100vw - 960px)/2) - 95px);
+    right: calc(((100vw - 960px)/2) - 155px);
     perspective: 800px;
 }
 
