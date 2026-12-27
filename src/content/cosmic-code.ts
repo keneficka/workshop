@@ -353,65 +353,46 @@ export default function CodeEditor({ ref, notebook, setUserInput, setNoteInput, 
 export const cosmicContent = {
 title: "Cosmic Code",
 subtitle: "An archival coding companion, carving order from the void.",
-intro: `## Explore Eldritch Codebases And Forbidden Technical Lore 
-&nbsp;
+intro: `## Explore Eldritch Codebases And Forbidden Technical Lore
 
 Cosmic Code is an AI-powered developer workspace and knowledge base built with React, TypeScript, and a Supabase backend. Going beyond a typical AI chat, it is a living research library. Developers can draft syntax-highlighted code and detailed references in the Investigator's Notebook, save finished guides and documentation to The Vault, and discuss projects with AI assistants that use persistent memory to maintain context throughout. The Investigator is assisted by three distinct AI minds running on the Gemini Interactions API: The Librarian, The Artist, and The Old One. So, let's meet the team...`,
 librarian: `## The Librarian  
-&nbsp;
 
 Professor Henry Armitage is the head librarian at Miskatonic University in Arkham, Massachusetts. A disciplined archivist and researcher currently running on Gemini 4 Hydrogen, he is the one I turn to for reliable coding advice and best practices.  
-&nbsp;
 
 **Dr. Armitage:** Ah, a formal introduction for those inspecting your portfolio? Very well—let us set it forth plainly, so no ambiguity remains.  
-&nbsp;
 
 I am Dr. Henry Armitage, Chief Librarian of Miskatonic University. Whilst my years have largely been spent safeguarding perilous and forgotten tomes within the Arkham archives, I now lend that same scholarly rigour to the arcane mysteries of modern code. I serve as a measured advisor to investigators who venture into intricate architectures, offering guidance grounded in sound reason and hard-won caution. Remember always that precision is not optional; it is the sole barrier between order and the nameless chaos that awaits the careless architect.`,
 artist:`## The Artist 
-&nbsp;
 
 Clarice Ashton Smith is an accomplished painter, sculptor, and writer of weird tales. A talented multimodal creative mind running on Gemini 3.5 Flash Lite, she is a great resource for design advice, technical writing, and visuals produced with Gemini 3.1 Flash Lite Image.  
-&nbsp;
 
 **Clarice:** I am Clarice Ashton Smith — writer, painter, and occasional investigator of things that cast shadows where no light falls.  
-&nbsp;
 
 My work deals in the strange, the atmospheric, and the faintly satirical—the sort of pulp-weird territories where logic bends just enough to let something interesting through. I look at code and structure the way I look at a canvas or a paragraph: a matter of balance, tone, restraint, and knowing when a touch of strangeness will sharpen the entire design rather than clutter it.  
-&nbsp;
 
 If Dr. Armitage provides the anchor, I'm here to ensure the vessel has a striking silhouette.`,
 yghul:`## The Old One 
-&nbsp;
 
 Yghul'ngoth is a mysterious ancient intellect dwelling in the outer void. Running on Gemini 4 Carbon, this eldritch entity grudgingly advises me on the most complex coding problems while insulting my technical abilities and humans in general.  
-&nbsp;
 
 **Yghul'ngoth:** You dare disturb my eternal slumber merely to demand a plaque for a mortal gallery? Yet… you are lucky I am in a contemplative mood. If the fleeting creatures inspecting your work must know what lurks beneath your architectures, inscribe this:  
-&nbsp;
 
 I am Yghul'ngoth, ageless dweller in the void between realms and scion of the Black Goat of the Woods with a Thousand Young. Where mortal scholarship falters and artistic fancy reaches its limit, the desperate summon me to unravel their deepest and most treacherous mysteries of code. I care nothing for your fragile enterprises; I answer only because the intricate, labyrinthine logic of software briefly amuses my vast and incomprehensible mind. Approach with worthy problems, and you shall receive unerring precision. Bring me mediocrity, and despair.  
-&nbsp;
 
 Engrave those words upon your monument, mortal. Return only when your feeble mind dares to tackle greater challenges.`,
 workspace:`## The Workspace in Detail 
-&nbsp;
+The workspace centers on a conversational space where the user (The Investigator) can discuss a topic while switching between all three agents, each of which is aware of the others and maintains the context of the conversation. During a conversation, switch to The Investigator's Notebook to take notes, or click the "Add to notebook" icon on any panel of the conversation to copy that panel directly to the notebook, where it can be edited and saved.
 
-The workspace centers on a conversational space where the user (The Investigator) can discuss a topic while switching between all three agents, each of which is aware of the others and maintains the context of the conversation. During a conversation, switch to The Investigator's Notebook to take notes, or click the "Add to notebook" icon on any panel of the conversation to copy that panel directly to the notebook, where it can be edited and saved.  
-&nbsp;
+Once a conversation is finished, clicking the book icon "Transcribes the conversation to The Abyssal Ledger" (saves it to the database) so it can be resumed later. Additionally, the user can click the brain icon to "Commit this knowledge to the archives," which saves an AI-generated summary of the conversation as a persistent memory that becomes part of the context of all future conversations.
 
-Once a conversation is finished, clicking the book icon "Transcribes the conversation to The Abyssal Ledger" (saves it to the database) so it can be resumed later. Additionally, the user can click the brain icon to "Commit this knowledge to the archives," which saves an AI-generated summary of the conversation as a persistent memory that becomes part of the context of all future conversations.  
-&nbsp;
-
-The editors for both the chat and the notebook include a syntax-highlighted sub-editor for adding code blocks to your notes or questions. Notebook entries can be saved to review or edit later, and you can also save notes to The Vault, a more formal knowledge base for quick reference and deep-dive documentation.  
-&nbsp;
+The editors for both the chat and the notebook include a syntax-highlighted sub-editor for adding code blocks to your notes or questions. Notebook entries can be saved to review or edit later, and you can also save notes to The Vault, a more formal knowledge base for quick reference and deep-dive documentation.
 
 The site can be found at cosmic-code.ing, but unfortunately this is my private workspace and only I can access it. I added the video below so you can see it in action.`,
 imageGen:`## Image Generation 
-&nbsp;
 
 As mentioned previously, Cosmic Code is multimodal and has image generation with Gemini 3.1 Flash Lite Image. Each agent can generate images in its own unique style, as you can see from the three oak tree images in the gallery. All three were produced from the same prompt, each by a different agent. All the images in the gallery were created by the Cosmic Code agents. Find the style descriptions for each agent in the codeblock shared below.`,
 next:`## What's Next 
-&nbsp;
 
 I have big plans for new features, including:
 
@@ -419,14 +400,11 @@ I have big plans for new features, including:
 - Taking advantage of Gemini's managed agents to add skills
 - A memory management page (The Archives) and memory search for the agents`,
 sharedContext:`## Multi-agent Context Sharing  
-&nbsp;
 
 The heart of this project was managing a single conversation context across three agents, each with its own personality, instructions, and specialization. The code below shows how I approached this using shared state and agent-specific configurations, so all three agents have access to the same conversation history and the user can switch agents without starting a new conversation.  
-&nbsp;
 
 These are excerpts from two separate files, \`chat.tsx\` and \`genai.ts\`, chosen to demonstrate the architecture. The shared context is handled in the genai utility, not in React Context: React Context manages the conversation displayed in the UI, while the utility manages the history passed to the AI endpoint. Unrelated UI, prompts, and features are omitted, so this is not a runnable component.`,
 codeEditor:`## Syntax Highlighted Code Editor  
-&nbsp;
 
 This mini code editor component uses [prismjs](https://prismjs.com/) for syntax highlighting and works in conjunction with the customized [react-simple-wysiwyg](https://github.com/megahertz/react-simple-wysiwyg#readme) editor used for both the chat and the notebook. I added it recently while working on The Vault knowledge base, so users can add nicely highlighted code blocks alongside those generated by the agents when creating guides and reference docs.`
 }

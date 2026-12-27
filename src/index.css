@@ -33,7 +33,6 @@ img {
 /* Standard document-style lists */
 ul, ol {
     margin-top: 0;
-    margin-bottom: 1rem;
     padding-left: 1.5rem; /* Indents the entire list block, pushing bullets outside */
     list-style-position: outside; /* Keeps bullets hanging in the left margin */
 }
@@ -48,7 +47,7 @@ ol {
 
 /* Individual items */
 li {
-    margin-bottom: 0.35rem; /* A slight breath of space between items */
+    margin-bottom: 0.15rem; /* A slight breath of space between items */
     line-height: 1.5;
 }
 
@@ -56,6 +55,10 @@ li {
 ul ul, ol ul, ul ol, ol ol {
     margin-top: 0.25rem;
     margin-bottom: 0;
+}
+
+blockquote {
+    margin: 0;
 }
 /* #endregion +++ RESET +++ */
 
